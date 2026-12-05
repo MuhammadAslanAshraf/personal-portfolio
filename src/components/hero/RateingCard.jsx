@@ -21,7 +21,7 @@ const RateingCard = () => {
           Open to Opportunities
         </span>
         <span className="h-4 w-px bg-brand-border" />
-        <span className="font-medium text-ink">MERN / Full Stack Developer</span>
+        <span className="font-medium text-ink">React.js Specialist · MERN / Full Stack Developer</span>
       </div>
     </div>
   );

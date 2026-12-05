@@ -1,51 +1,72 @@
 import React from "react";
+import { navItems, profile } from "../../data/portfolioData";
 
 const Footer = () => {
   return (
-    <footer className="relative z-10 mt-24 border-t border-line bg-nav backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 py-10 sm:px-8 md:flex-row lg:px-10">
-        <div className="flex items-center gap-3">
-          <div className="spotlight-card flex h-8 w-8 items-center justify-center rounded-lg">
-            <span className="text-xs font-bold text-on-brand">MA</span>
+    <footer className="border-t border-line bg-elevated/40">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 sm:px-8">
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-brand-border bg-brand-soft font-mono text-xs font-semibold text-brand-text">
+              {profile.initials}
+            </span>
+            <div>
+              <p className="text-sm font-semibold text-ink">{profile.name}</p>
+              <p className="font-mono text-xs text-ink-muted">
+                {profile.role} · {profile.location}
+              </p>
+            </div>
           </div>
-          <span className="text-sm text-ink-muted">
-            © 2026 Muhammad Aslan Ashraf. All rights reserved.
-          </span>
+
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-muted"
+          >
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className="transition-colors hover:text-ink"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 text-sm text-ink-muted">
-          <a href="#about" className="transition-colors hover:text-ink">
-            About
-          </a>
-          <a href="#projects" className="transition-colors hover:text-ink">
-            Projects
-          </a>
-          <a href="#contact" className="transition-colors hover:text-ink">
-            Contact
-          </a>
-          <a
-            href="https://www.linkedin.com/in/muhammad-aslan-ashraf-8883032ba"
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 text-ink-secondary transition-all hover:border-brand-border hover:bg-brand-soft hover:text-ink"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-4 w-4 text-brand-text"
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} {profile.name}. Crafted with React &amp; Tailwind CSS.</p>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={`mailto:${profile.email}`}
+              className="transition-colors hover:text-ink"
             >
-              <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
-            Connect on LinkedIn
-          </a>
+              Email
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-ink"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={`https://wa.me/${profile.whatsappNumber}`}
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-ink"
+            >
+              WhatsApp
+            </a>
+            <a
+              href="#top"
+              className="inline-flex items-center gap-1 rounded-full border border-line bg-elevated px-3 py-1 font-mono text-[11px] text-ink-secondary transition-colors hover:border-brand-border hover:text-ink"
+            >
+              Top ↑
+            </a>
+          </div>
         </div>
       </div>
     </footer>

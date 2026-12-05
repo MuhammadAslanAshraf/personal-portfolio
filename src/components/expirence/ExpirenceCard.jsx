@@ -1,112 +1,99 @@
 import React from "react";
-
-const experiences = [
-  {
-    role: "Software Engineer",
-    company: "Xerone",
-    period: "Mar 2026 — Present",
-    current: true,
-    bullets: [
-      "Architected high-impact web and mobile platforms with React.",
-      "Developed responsive and user-friendly web applications using React.js.",
-      "Built full-stack applications and admin dashboards with Express REST and modern React state.",
-      "Collaborated with the team to develop and maintain client-facing Full Stack applications.",
-    ],
-    tags: ["React", "Next.js", "Tailwind", "JavaScript", "TypeScript", "Vercel"],
-  },
-  {
-    role: "Junior MERN Stack Developer / React.js Developer",
-    company: "DevVerx",
-    period: "Jan 2025 — Mar 2026",
-    current: false,
-    bullets: [
-      "Developed and delivered responsive React.js web applications for client-facing products, implementing reusable components, API integrations, and pixel-perfect user interfaces.",
-      "Translated complex UI/UX designs into pixel-perfect, responsive codebases.",
-    ],
-    tags: ["MERN", "React.js", "UI/UX"],
-  },
-  {
-    role: "Frontend Developer",
-    company: "infoTechExpertX",
-    period: "Aug 2024 — Jan 2025",
-    current: false,
-    bullets: [
-      "Built and maintained scalable frontend and backend components across projects.",
-      "Partnered with cross-functional teams to ensure smooth delivery to production.",
-    ],
-    tags: ["React.js", "Agile", "Production"],
-  },
-];
+import { experiences } from "../../data/portfolioData";
+import Reveal from "../ui/Reveal";
+import SectionHeader from "../ui/SectionHeader";
 
 export default function ExpirenceCard() {
   return (
-    <section id="experience" className="py-20">
-      <div className="mb-12 flex flex-col gap-3">
-        <div className="section-badge">Work History</div>
-        <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          Experience <span className="gradient-text">Timeline</span>
-        </h2>
-        <p className="max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-          Results-focused engineering across product, platform, and delivery.
-        </p>
-      </div>
+    <section id="experience" className="border-t border-line py-24">
+      <Reveal>
+        <SectionHeader
+          index="04"
+          eyebrow="Experience"
+          title="Career"
+          highlight="Timeline."
+          description="Hands-on engineering roles delivering client-facing applications, scalable architectures, and production releases."
+        />
+      </Reveal>
 
-      <div className="relative flex flex-col gap-6">
-        <div className="absolute left-[19px] top-0 hidden h-full w-px bg-gradient-to-b from-brand via-brand-border to-transparent md:block" />
-
-        {experiences.map((exp) => (
-          <div key={`${exp.company}-${exp.period}`} className="relative md:pl-12">
-            <div className="absolute left-[11px] top-8 hidden h-4 w-4 items-center justify-center rounded-full border-2 border-brand bg-canvas md:flex">
-              <div
-                className={`h-2 w-2 rounded-full ${
-                  exp.current ? "bg-brand" : "bg-brand-secondary"
-                }`}
-              />
-            </div>
-
-            <article className="glass-card p-6 sm:p-7">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h3 className="text-xl font-bold tracking-tight text-ink">
-                    {exp.role}
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-brand-text">
-                    {exp.company}
-                  </p>
+      <div className="mt-12 divide-y divide-line border-y border-line">
+        {experiences.map((exp, idx) => (
+          <Reveal key={`${exp.company}-${exp.period}`} delay={idx * 80}>
+            <article className="group grid gap-6 py-9 transition-colors md:grid-cols-12 md:gap-8">
+              {/* Left Rail: Period + Company */}
+              <div className="flex flex-col gap-2 md:col-span-4">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      exp.current ? "bg-success" : "bg-line-strong"
+                    }`}
+                  />
+                  <span className="font-mono text-xs font-medium text-ink-muted">
+                    {exp.period}
+                  </span>
                 </div>
 
-                <span
-                  className={`inline-flex items-center rounded-full px-3.5 py-1 text-xs font-semibold ${
-                    exp.current
-                      ? "border border-success-border bg-success-soft text-success-text"
-                      : "border border-line bg-surface text-ink-muted"
-                  }`}
-                >
-                  {exp.period}
-                </span>
+                <h3 className="text-lg font-bold text-ink">{exp.company}</h3>
+
+                {(exp.employmentType || exp.location) && (
+                  <p className="text-xs leading-relaxed text-ink-muted">
+                    {[exp.employmentType, exp.location].filter(Boolean).join(" · ")}
+                  </p>
+                )}
+
+                {exp.current && (
+                  <span className="inline-flex w-fit items-center rounded-full border border-success-border bg-success-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-success-text">
+                    Current Role
+                  </span>
+                )}
               </div>
 
-              <ul className="mt-5 grid gap-3">
-                {exp.bullets.map((bullet) => (
-                  <li
-                    key={bullet}
-                    className="flex items-start gap-3 text-sm leading-relaxed text-ink-secondary"
-                  >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
+              {/* Right Content: Role + Contributions */}
+              <div className="flex flex-col gap-4 md:col-span-8">
+                <div>
+                  <h4 className="text-xl font-bold tracking-tight text-ink transition-colors group-hover:text-brand-text">
+                    {exp.role}
+                  </h4>
+                  <p className="mt-1.5 text-sm text-ink-muted">{exp.summary}</p>
+                </div>
 
-              <div className="mt-6 flex flex-wrap gap-2">
-                {exp.tags.map((tag) => (
-                  <span key={tag} className="tech-pill">
-                    {tag}
-                  </span>
-                ))}
+                <ul className="space-y-2.5">
+                  {exp.bullets.map((bullet) => {
+                    const splitIdx = bullet.indexOf(": ");
+                    const hasLabel = splitIdx > 0 && splitIdx < 42;
+                    return (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-3 text-sm leading-relaxed text-ink-secondary"
+                      >
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                        <span>
+                          {hasLabel ? (
+                            <>
+                              <strong className="font-semibold text-ink">
+                                {bullet.slice(0, splitIdx)}:
+                              </strong>{" "}
+                              {bullet.slice(splitIdx + 2)}
+                            </>
+                          ) : (
+                            bullet
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {exp.tags.map((tag) => (
+                    <span key={tag} className="tech-pill">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </article>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

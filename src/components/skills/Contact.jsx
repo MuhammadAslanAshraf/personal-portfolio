@@ -1,150 +1,222 @@
-import React from "react";
-import Aslan from "./aslan";
-
-const contactInfo = [
-  {
-    title: "Name",
-    value: "Muhammad Aslan Ashraf",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        className="h-5 w-5"
-      >
-        <path d="M20 21a8 8 0 0 0-16 0" />
-        <circle cx="12" cy="7" r="4" />
-      </svg>
-    ),
-  },
-  {
-    title: "Email",
-    value: "muhammadaslanashraf4013@gmail.com",
-    href: "mailto:muhammadaslanashraf4013@gmail.com",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        className="h-5 w-5"
-      >
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="m3 7 9 6 9-6" />
-      </svg>
-    ),
-  },
-  {
-    title: "WhatsApp",
-    value: "+92 346 4013879",
-    href: "https://wa.me/923464013879",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        className="h-5 w-5"
-      >
-        <path d="M20.52 3.48A11.77 11.77 0 0 0 12.04 0C5.48 0 .14 5.34.14 11.9c0 2.1.55 4.15 1.6 5.96L.05 24l6.28-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.42-8.42ZM12.04 21.75h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.73.98 1-3.64-.23-.37a9.82 9.82 0 1 1 8.35 4.61Zm5.4-7.36c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Phone",
-    value: "+92 346 4013879",
-    href: "tel:+923464013879",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        className="h-5 w-5"
-      >
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92Z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Address",
-    value: "Lahore, Punjab, Pakistan",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        className="h-5 w-5"
-      >
-        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-        <circle cx="12" cy="10" r="2.5" />
-      </svg>
-    ),
-  },
-];
+import React, { useState } from "react";
+import { profile } from "../../data/portfolioData";
+import Reveal from "../ui/Reveal";
+import SectionHeader from "../ui/SectionHeader";
 
 const Contact = () => {
+  const [copied, setCopied] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState("");
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!form.name.trim() || !form.message.trim()) {
+      setStatus("Please enter your name and project details.");
+      return;
+    }
+
+    const composed = `Hi Muhammad Aslan, I'm ${form.name.trim()}${
+      form.email.trim() ? ` (${form.email.trim()})` : ""
+    }. ${form.message.trim()}`;
+
+    window.open(
+      `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(composed)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+    setStatus("Opening WhatsApp with your inquiry...");
+  };
+
+  const handleEmailFallback = () => {
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${form.name.trim() || "Visitor"}`
+    );
+    const body = encodeURIComponent(
+      `${form.message.trim() || "Hi Muhammad Aslan, I would like to connect regarding a project."}\n\n${
+        form.name.trim() ? `Name: ${form.name.trim()}\n` : ""
+      }${form.email.trim() ? `Reply Email: ${form.email.trim()}` : ""}`
+    );
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+  };
+
   return (
-    <section id="contact" className="relative py-20">
-      <div className="mb-12 text-center">
-        <div className="section-badge mx-auto mb-4">Get In Touch</div>
-        <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl md:text-5xl">
-          Contact <span className="gradient-text">Me</span>
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-          Have a project, opportunity, or idea in mind? Feel free to reach out.
-          I’m always open to discussing new projects and professional
-          opportunities.
-        </p>
-      </div>
+    <section id="contact" className="border-t border-line py-24">
+      <div className="grid gap-10 lg:grid-cols-12">
+        {/* Left: Direct Channels */}
+        <Reveal className="flex flex-col justify-between gap-8 lg:col-span-5">
+          <div>
+            <SectionHeader
+              index="07"
+              eyebrow="Contact"
+              title="Start a"
+              highlight="Conversation."
+              description="Direct channels for engineering roles, freelance builds, or technical collaborations."
+            />
 
-      <div className="glass-card rounded-3xl p-6 sm:p-8 md:p-10">
-        <div className="grid gap-4 md:grid-cols-2">
-          {contactInfo.map((item) => {
-            const cardInner = (
-              <div className="group flex min-h-[88px] items-center gap-4 rounded-2xl border border-line bg-surface p-5 transition-all duration-300 hover:border-brand-border hover:bg-brand-soft">
-                <div className="icon-box transition-transform duration-300 group-hover:scale-105">
-                  {item.icon}
-                </div>
+            <div className="mt-8 space-y-3">
+              {/* Email with Copy Action */}
+              <div className="surface-card flex items-center justify-between gap-3 p-4">
                 <div className="min-w-0">
-                  <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                    {item.title}
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                    Email
                   </p>
-                  <p className="break-words text-sm font-medium text-ink sm:text-base">
-                    {item.value}
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="mt-0.5 block truncate text-sm font-medium text-ink transition-colors hover:text-brand-text"
+                  >
+                    {profile.email}
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="shrink-0 rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-[11px] font-medium text-ink-secondary transition-colors hover:border-brand-border hover:text-ink cursor-pointer"
+                >
+                  {copied ? "Copied ✓" : "Copy"}
+                </button>
+              </div>
+
+              <a
+                href={`https://wa.me/${profile.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="surface-card flex items-center justify-between gap-3 p-4"
+              >
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                    WhatsApp / Phone
+                  </p>
+                  <p className="mt-0.5 text-sm font-medium text-ink">
+                    {profile.phoneDisplay}
                   </p>
                 </div>
-              </div>
-            );
-
-            return item.href ? (
-              <a
-                key={item.title}
-                href={item.href}
-                target={item.title === "WhatsApp" ? "_blank" : undefined}
-                rel={
-                  item.title === "WhatsApp" ? "noopener noreferrer" : undefined
-                }
-              >
-                {cardInner}
+                <span className="font-mono text-xs text-brand-text">Open →</span>
               </a>
-            ) : (
-              <div key={item.title}>{cardInner}</div>
-            );
-          })}
-        </div>
 
-        <div className="mt-8 flex flex-col items-center gap-4 border-t border-line pt-8 text-center">
-          <p className="text-sm text-ink-muted">
-            Ready to discuss your next project?
-          </p>
-          <Aslan size="lg" />
-        </div>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="surface-card flex items-center justify-between gap-3 p-4"
+              >
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                    LinkedIn
+                  </p>
+                  <p className="mt-0.5 text-sm font-medium text-ink">
+                    Muhammad Aslan Ashraf
+                  </p>
+                </div>
+                <span className="font-mono text-xs text-brand-text">
+                  Profile →
+                </span>
+              </a>
+
+              <div className="surface-card flex items-center justify-between gap-3 p-4">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                    Location
+                  </p>
+                  <p className="mt-0.5 text-sm font-medium text-ink">
+                    Lahore, Punjab, Pakistan
+                  </p>
+                </div>
+                <span className="font-mono text-[11px] text-ink-muted">
+                  PKT (UTC+5)
+                </span>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Right: Quick Inquiry Form */}
+        <Reveal delay={80} className="lg:col-span-7">
+          <form
+            onSubmit={handleSubmit}
+            className="surface-card flex h-full flex-col justify-between gap-6 p-6 sm:p-8"
+          >
+            <div>
+              <h3 className="text-xl font-bold text-ink">
+                Send a Quick Brief
+              </h3>
+              <p className="mt-1 text-sm text-ink-muted">
+                Share a few lines about your project, timeline, or role.
+              </p>
+
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <label className="flex flex-col gap-1.5 text-xs font-medium text-ink-secondary">
+                  <span>Your Name *</span>
+                  <input
+                    type="text"
+                    required
+                    value={form.name}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, name: e.target.value }))
+                    }
+                    placeholder="Alex Morgan"
+                    className="h-11 rounded-xl border border-line bg-surface px-3.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:border-brand-border"
+                  />
+                </label>
+
+                <label className="flex flex-col gap-1.5 text-xs font-medium text-ink-secondary">
+                  <span>Email Address</span>
+                  <input
+                    type="email"
+                    value={form.email}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, email: e.target.value }))
+                    }
+                    placeholder="alex@company.com"
+                    className="h-11 rounded-xl border border-line bg-surface px-3.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:border-brand-border"
+                  />
+                </label>
+              </div>
+
+              <label className="mt-4 flex flex-col gap-1.5 text-xs font-medium text-ink-secondary">
+                <span>Project or Role Details *</span>
+                <textarea
+                  rows={5}
+                  required
+                  value={form.message}
+                  onChange={(e) =>
+                    setForm((prev) => ({ ...prev, message: e.target.value }))
+                  }
+                  placeholder="Tell me what you're building, target timeline, or engineering role details..."
+                  className="rounded-xl border border-line bg-surface p-3.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:border-brand-border resize-none"
+                />
+              </label>
+
+              {status && (
+                <p className="mt-3 font-mono text-xs text-brand-text" role="status">
+                  {status}
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5">
+              <button type="submit" className="btn-primary h-11 px-6 text-sm">
+                Send via WhatsApp →
+              </button>
+              <button
+                type="button"
+                onClick={handleEmailFallback}
+                className="btn-secondary h-11 px-5 text-sm"
+              >
+                Open in Email Client
+              </button>
+            </div>
+          </form>
+        </Reveal>
       </div>
     </section>
   );
